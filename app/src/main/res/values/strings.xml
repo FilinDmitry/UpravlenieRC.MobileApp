@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">UpravlenieRC.MobileApp</string>
+    <string name="auth_title">Вход</string>
+</resources>
