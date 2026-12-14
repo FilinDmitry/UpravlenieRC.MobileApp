@@ -11,7 +11,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.upravleniercmobileapp.DTO.AuthRequest
-import androidx.lifecycle.lifecycleScope
 import com.example.upravleniercmobileapp.RetrofitClient
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText

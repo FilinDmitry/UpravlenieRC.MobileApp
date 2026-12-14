@@ -37,7 +37,6 @@
         android:textSize="16sp"
         android:onClick="OnSwitchClicked"
         app:cornerRadius="8dp"
-
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

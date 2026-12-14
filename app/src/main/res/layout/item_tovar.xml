@@ -28,7 +28,7 @@
             android:layout_marginTop="4dp"/>
 
         <TextView
-            android:id="@+id/tvAmountCell"
+            android:id="@+id/tvAmountAndCell"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp"
