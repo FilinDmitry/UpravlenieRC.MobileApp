@@ -12,6 +12,7 @@ import com.example.upravleniercmobileapp.DTO.MoveTovarDTO
 import kotlinx.coroutines.launch
 import android.content.Intent
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.async
@@ -33,7 +34,7 @@ class ListTovarActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        adapter = MoveTovarAdapter()
+        adapter = MoveTovarAdapter(::openDetails)
         tvTitle = findViewById<TextView>(R.id.tvTitle)
 
         val rv = findViewById<RecyclerView>(R.id.rvTovar)
@@ -71,12 +72,29 @@ class ListTovarActivity : AppCompatActivity() {
             } catch (e: Exception) {
 
                 Toast.makeText(this@ListTovarActivity, "Ошибка сервера", Toast.LENGTH_SHORT).show()
-
-            } catch (e: Exception) {
-                Toast.makeText(this@ListTovarActivity, "Ошибка подключения к серверу", Toast.LENGTH_SHORT).show()
-            } finally {
-                btn.isEnabled = true
             }
+        }
+    }
+    private fun openDetails(item: MoveTovarDTO) {
+        val intent = Intent(this, TovarInfo::class.java).apply {
+            putExtra("id", item.id)
+            putExtra("name", item.name)
+            putExtra("batchNumber", item.batchNumber)
+            putExtra("category", item.category)
+            putExtra("units", item.units)
+            putExtra("manufacturer", item.manufacturer)
+            putExtra("amount", item.amount)
+            putExtra("cellNumber", item.cellNumber)
+            putExtra("isArrival", isArrivals)
+        }
+        detailsLauncher.launch(intent)
+    }
+
+    private val detailsLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            load()
         }
     }
 

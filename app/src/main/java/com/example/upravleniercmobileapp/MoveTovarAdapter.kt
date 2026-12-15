@@ -6,7 +6,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.upravleniercmobileapp.DTO.MoveTovarDTO
 
-class MoveTovarAdapter : RecyclerView.Adapter<MoveTovarAdapter.ViewHolder>() {
+class MoveTovarAdapter(private val onItemClicked: (MoveTovarDTO) -> Unit) : RecyclerView.Adapter<MoveTovarAdapter.ViewHolder>() {
 
     private val items = mutableListOf<MoveTovarDTO>()
 
@@ -33,6 +33,9 @@ class MoveTovarAdapter : RecyclerView.Adapter<MoveTovarAdapter.ViewHolder>() {
         viewHolder.tvName.text = item.name
         viewHolder.tvInfo.text = "${item.category} - ${item.manufacturer} - ${item.batchNumber}"
         viewHolder.tvAmountCell.text = "${item.amount} ${item.units} ячейка ${item.cellNumber}"
+        viewHolder.itemView.setOnClickListener {
+            onItemClicked(items[viewHolder.bindingAdapterPosition])
+        }
     }
 
     override fun getItemCount() = items.size
